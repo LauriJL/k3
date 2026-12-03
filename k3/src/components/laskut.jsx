@@ -31,11 +31,18 @@ const MaksetutLaskut = () => {
   const [selectedId, setSelectedId] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const [modalName, setModalName] = useState("");
+  // Ordering
+  const [asc, setAsc] = useState(true); // Default to descending order
+
+  // Toggle sorting order
+  const toggleSortOrder = () => {
+    setAsc(!asc);
+  };
 
   // Fetch data on mount and when category, year or refresh changes
   useEffect(() => {
-    FetchData(setItems, cat, selectedYear);
-  }, [cat, selectedYear, needsRefresh]);
+    FetchData(setItems, cat, selectedYear, asc);
+  }, [cat, selectedYear, needsRefresh, asc]);
 
   // Pagination items
   const indexOfLastItem = currentPage * itemsPerPage;
@@ -81,7 +88,7 @@ const MaksetutLaskut = () => {
           onClick={() => setCurrentPage(number)}
         >
           {number}
-        </Pagination.Item>
+        </Pagination.Item>,
       );
     }
     return <Pagination>{itemsArray}</Pagination>;
@@ -110,43 +117,56 @@ const MaksetutLaskut = () => {
           <h3>Menot {selectedYear}</h3>
         </div>
         {logged ? (
-          <Form onChange={handleItemsPerPage}>
-            <div>
-              {["radio"].map((type) => (
-                <div key={`inline-${type}`} className="mb-3">
-                  {"Näytä "}
-                  <Form.Check
-                    inline
-                    label="5"
-                    name="group1"
-                    type={type}
-                    id={`inline-${type}-1`}
-                    value="5"
-                  />
-                  <Form.Check
-                    inline
-                    label="10"
-                    name="group1"
-                    type={type}
-                    id={`inline-${type}-2`}
-                    value="10"
-                  />
-                  <Form.Check
-                    inline
-                    label="kaikki"
-                    name="group1"
-                    type={type}
-                    id={`inline-${type}-3`}
-                    value="10000"
-                  />
-                </div>
-              ))}
-            </div>
-          </Form>
+          <>
+            <Form onChange={handleItemsPerPage}>
+              <div>
+                {["radio"].map((type) => (
+                  <div key={`inline-${type}`} className="mb-3">
+                    {"Näytä "}
+                    <Form.Check
+                      inline
+                      label="5"
+                      name="group1"
+                      type={type}
+                      id={`inline-${type}-1`}
+                      value="5"
+                    />
+                    <Form.Check
+                      inline
+                      label="10"
+                      name="group1"
+                      type={type}
+                      id={`inline-${type}-2`}
+                      value="10"
+                    />
+                    <Form.Check
+                      inline
+                      label="kaikki"
+                      name="group1"
+                      type={type}
+                      id={`inline-${type}-3`}
+                      value="10000"
+                    />
+                  </div>
+                ))}
+              </div>
+            </Form>
+          </>
         ) : null}
         {logged ? (
           <div>
             <div>
+              <Button
+                variant="outline-primary"
+                size="md"
+                width="10%"
+                onClick={toggleSortOrder}
+              >
+                Järjestä maksupäivän mukaan,{" "}
+                {asc ? "vanhin ensin" : "uusin ensin"}
+              </Button>
+              <br></br>
+              <br></br>
               <Table striped bordered hover>
                 <thead>
                   <tr>

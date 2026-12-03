@@ -1,7 +1,7 @@
 // Firebase, one-time data fetch utility
 import { getDatabase, ref, get } from "firebase/database";
 
-const FetchData = async (setItems, cat, year) => {
+const FetchData = async (setItems, cat, year, asc) => {
   if (!year) {
     setItems([]);
     return;
@@ -16,8 +16,10 @@ const FetchData = async (setItems, cat, year) => {
     if (data) {
       const formattedData = Object.keys(data)
         .sort((a, b) => new Date(data[a].maksupvm) - new Date(data[b].maksupvm)) // Sort by maksupvm
-        .map((key) => ({ id: key, ...data[key] }))
-        .reverse(); // Reverse to get descending order
+        .map((key) => ({ id: key, ...data[key] }));
+      if (asc) {
+        formattedData.reverse();
+      }
       setItems(formattedData);
     } else {
       setItems([]);
