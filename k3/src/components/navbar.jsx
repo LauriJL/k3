@@ -13,7 +13,6 @@ import { setSelectedYear } from "../store/yearSlice";
 import LoginModal from "./loginModal";
 import InvoiceCrudModal from "./invoiceCrudModal";
 import IncomeCrudModal from "./incomeCrudModal";
-import BalanceCrudModal from "./balanceCrudModal";
 // Bootstrap
 import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
@@ -138,17 +137,6 @@ const NavBar = () => {
                   Lisää tulo
                 </Button>
               </Nav.Link>
-              <Nav.Link href="#">
-                {" "}
-                <Button
-                  float="left"
-                  variant="success"
-                  size="sm"
-                  onClick={() => handleShowModal(0, "updateBalance")}
-                >
-                  Päivitä saldo
-                </Button>
-              </Nav.Link>
             </Nav>
           ) : null}
           {/* Right-aligned items */}
@@ -203,14 +191,6 @@ const NavBar = () => {
         )}
         {modalName === "createIncome" && (
           <IncomeCrudModal
-            modalName={modalName}
-            id={selectedId}
-            show={showModal}
-            onClose={handleCloseModal}
-          />
-        )}
-        {modalName === "updateBalance" && (
-          <BalanceCrudModal
             modalName={modalName}
             id={selectedId}
             show={showModal}

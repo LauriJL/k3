@@ -9,6 +9,7 @@ import { ref, onValue, remove, update } from "firebase/database";
 // Components
 import { writeInvoiceData } from "../functions/writeInvoice";
 import InvoiceCategoryDropDown from "./invoiceCategoryDropDown";
+import { formatDate } from "../utils/dateFormat";
 
 // Bootstrap
 import Button from "react-bootstrap/Button";
@@ -219,7 +220,7 @@ const InvoiceCrudModal = ({ id, show, onClose, modalName }) => {
             </p>
             <p>
               <b>Maksettu: </b>
-              {maksupvm}
+              {formatDate(maksupvm)}
             </p>
             <p>
               <b>Huom: </b>

@@ -14,6 +14,7 @@ import Col from "react-bootstrap/Col";
 // Components
 import FetchData from "../functions/fetchData";
 import IncomeCrudModal from "./incomeCrudModal";
+import { formatDate } from "../utils/dateFormat";
 
 const Tulot = () => {
   // Redux
@@ -44,7 +45,7 @@ const Tulot = () => {
       <tr key={item.id}>
         <td>{item.maksaja}</td>
         <td>{item.summa}</td>
-        <td>{item.maksupvm}</td>
+        <td>{formatDate(item.maksupvm)}</td>
         <td>{item.tuloluokka}</td>
         <td>{item.huom}</td>
         <td key={item.id}>

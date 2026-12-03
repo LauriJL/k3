@@ -16,6 +16,7 @@ import Col from "react-bootstrap/Col";
 import CrudModal from "./invoiceCrudModal";
 // Functions
 import FetchUnpaid from "../functions/fetchUnpaid";
+import { formatDate } from "../utils/dateFormat";
 
 const TulevatLaskut2 = () => {
   // Redux
@@ -51,8 +52,8 @@ const TulevatLaskut2 = () => {
       <tr key={item.id}>
         <td>{item.saaja}</td>
         <td>{item.summa}</td>
-        <td>{item.erapvm}</td>
-        <td>{item.maksupvm}</td>
+        <td>{formatDate(item.erapvm)}</td>
+        <td>{formatDate(item.maksupvm)}</td>
         <td>{item.maksuluokka}</td>
         <td>{item.huom}</td>
         <td key={item.id}>

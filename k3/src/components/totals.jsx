@@ -14,6 +14,8 @@ import Col from "react-bootstrap/Col";
 // Components
 import FetchData from "../functions/fetchData";
 import calculateCategorySums from "../functions/categorySums";
+import BalanceCrudModal from "./balanceCrudModal";
+import { formatDate } from "../utils/dateFormat";
 // Chart components
 import { BarChart } from "./barChart";
 import { PieChart } from "./pieChart";
@@ -35,6 +37,9 @@ const Totals = () => {
   const [balance, setBalance] = useState(0);
   const [prevYrBalance, setPrevYrBalance] = useState(0);
   const [pvm, setPvm] = useState("");
+  // Modals
+  const [showModal, setShowModal] = useState(false);
+  const [modalName, setModalName] = useState("");
 
   useEffect(() => {
     // Fetch data when category or selected year changes, or when a refresh is needed
@@ -109,6 +114,15 @@ const Totals = () => {
     }
   }, [incomeTotalRaw]);
 
+  // Modal actions
+  const handleShowModal = (id, modalName) => {
+    setModalName(modalName);
+    setShowModal(true);
+  };
+  const handleCloseModal = () => {
+    setShowModal(false);
+  };
+
   const TableComponent = ({ data }) => {
     // Include only invoices that have been paid
     const paidInvoices = data.filter(
@@ -140,15 +154,17 @@ const Totals = () => {
                         <tr key={index}>
                           <td>{item.luokka}</td>
                           <td>{item.summa.toFixed(2)}</td>
-                          <td key={item.id}>
-                            <Button
-                              variant="outline-primary"
-                              onClick={() =>
-                                navigate(`/laskutluokittain/${item.luokka}`)
-                              }
-                            >
-                              Näytä kaikki
-                            </Button>
+                          <td key={item.luokka}>
+                            <th>
+                              <Button
+                                variant="outline-primary"
+                                onClick={() =>
+                                  navigate(`/laskutluokittain/${item.luokka}`)
+                                }
+                              >
+                                Näytä kaikki
+                              </Button>
+                            </th>
                           </td>
                         </tr>
                       ))}
@@ -159,6 +175,14 @@ const Totals = () => {
               <div className="col-md-4 d-flex flex-column align-items-top">
                 <h4>
                   <b>Saldo:</b> {balance}
+                  &nbsp;&nbsp;&nbsp;
+                  <Button
+                    variant="outline-primary"
+                    size="sm"
+                    onClick={() => handleShowModal(0, "updateBalance")}
+                  >
+                    Päivitä
+                  </Button>
                 </h4>
                 <h6>
                   <b>Tulot:</b> {incomeTotal.toFixed(2)}
@@ -168,7 +192,10 @@ const Totals = () => {
                 </h6>
                 <h6>
                   <b>Tulot + {selectedYear - 1} loppusaldo:</b>{" "}
-                  {incomeTotal + parseFloat(prevYrBalance || 0).toFixed(2)}
+                  {(
+                    parseFloat(incomeTotal || 0) +
+                    parseFloat(prevYrBalance || 0)
+                  ).toFixed(2)}
                 </h6>
                 <h6>
                   <b>Menot:</b> {expenditureTotal.toFixed(2)}
@@ -190,13 +217,13 @@ const Totals = () => {
                 <h6>
                   <b>Erotus:</b>{" "}
                   {(
-                    incomeTotal +
+                    parseFloat(incomeTotal || 0) +
                     parseFloat(prevYrBalance || 0) -
                     parseFloat(expenditureTotal || 0)
                   ).toFixed(2)}
                 </h6>
                 <p>
-                  <b>Tiedot päivitetty</b> {pvm}
+                  <b>Tiedot päivitetty</b> {formatDate(pvm)}
                 </p>
               </div>
             </div>
@@ -229,6 +256,13 @@ const Totals = () => {
             <p>Ei tietoja näytettävänä.</p>
             <p>Ole hyvä ja kirjaudu sisään.</p>
           </div>
+        )}
+        {modalName === "updateBalance" && (
+          <BalanceCrudModal
+            modalName={modalName}
+            show={showModal}
+            onClose={handleCloseModal}
+          />
         )}
       </Container>
     );

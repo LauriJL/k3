@@ -5,6 +5,7 @@ import { useSelector } from "react-redux";
 // Components
 import FetchData from "../functions/fetchData";
 import CrudModal from "./invoiceCrudModal";
+import { formatDate } from "../utils/dateFormat";
 // Bootstrap
 import Table from "react-bootstrap/Table";
 import Pagination from "react-bootstrap/Pagination";
@@ -45,8 +46,8 @@ const MaksetutLaskut = () => {
       <tr key={item.id}>
         <td>{item.saaja}</td>
         <td>{item.summa}</td>
-        <td>{item.erapvm}</td>
-        <td>{item.maksupvm}</td>
+        <td>{formatDate(item.erapvm)}</td>
+        <td>{formatDate(item.maksupvm)}</td>
         <td>{item.maksuluokka}</td>
         <td>{item.huom}</td>
         <td key={item.id}>

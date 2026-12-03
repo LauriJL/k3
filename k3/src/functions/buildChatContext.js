@@ -1,5 +1,6 @@
 import { getDatabase, ref, get } from "firebase/database";
 import calculateCategorySums from "./categorySums";
+import { formatDate } from "../utils/dateFormat";
 
 async function fetchPath(db, path) {
   const snapshot = await get(ref(db, path));
@@ -45,13 +46,13 @@ function formatExpenseSummary(items) {
       saaja: item.saaja,
       summa: item.summa,
       maksuluokka: item.maksuluokka,
-      maksupvm: item.maksupvm,
+      maksupvm: formatDate(item.maksupvm),
     })),
     recentUpcoming: upcoming.slice(0, 10).map((item) => ({
       saaja: item.saaja,
       summa: item.summa,
       maksuluokka: item.maksuluokka,
-      erapvm: item.erapvm,
+      erapvm: formatDate(item.erapvm),
     })),
   };
 }
@@ -59,7 +60,7 @@ function formatExpenseSummary(items) {
 function formatIncomeSummary(items) {
   const lines = items.slice(0, 15).map(
     (item) =>
-      `  - ${item.maksaja}: ${parseFloat(item.summa || 0).toFixed(2)} € (${item.tuloluokka}, ${item.maksupvm || "—"})`
+      `  - ${item.maksaja}: ${parseFloat(item.summa || 0).toFixed(2)} € (${item.tuloluokka}, ${formatDate(item.maksupvm) || "—"})`
   );
 
   return {
@@ -94,7 +95,7 @@ async function buildChatContext(year) {
   const income = formatIncomeSummary(tulot);
 
   const balance = saldo?.saldo ?? "—";
-  const balanceDate = saldo?.pvm ?? "—";
+  const balanceDate = formatDate(saldo?.pvm) || "—";
   const prevBalance = prevSaldo ?? 0;
   const budgetIncome = budget?.tulot ?? "—";
   const budgetExpenses = budget?.menot ?? "—";

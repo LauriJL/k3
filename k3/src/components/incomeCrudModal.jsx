@@ -9,6 +9,7 @@ import { ref, onValue, remove, update } from "firebase/database";
 // Components
 import { writeIncomeData } from "../functions/writeIncome";
 import IncomeCategoryDropDown from "./incomeCategoryDD";
+import { formatDate } from "../utils/dateFormat";
 // Bootstrap
 import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
@@ -208,7 +209,7 @@ const IncomeCrudModal = ({ id, show, onClose, modalName }) => {
             </p>
             <p>
               <b>Maksettu: </b>
-              {maksupvm}
+              {formatDate(maksupvm)}
             </p>
             <p>
               <b>Huom: </b>

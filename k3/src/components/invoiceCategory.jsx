@@ -15,6 +15,7 @@ import Col from "react-bootstrap/Col";
 // Components
 import FetchFiltered from "../functions/fetchFiltered";
 import InvoiceCrudModal from "./invoiceCrudModal";
+import { formatDate } from "../utils/dateFormat";
 
 const LaskutLuokittain = () => {
   // Redux
@@ -45,8 +46,8 @@ const LaskutLuokittain = () => {
       <tr key={item.id}>
         <td>{item.saaja}</td>
         <td>{item.summa}</td>
-        <td>{item.erapvm}</td>
-        <td>{item.maksupvm}</td>
+        <td>{formatDate(item.erapvm)}</td>
+        <td>{formatDate(item.maksupvm)}</td>
         <td>{item.maksuluokka}</td>
         <td>{item.huom}</td>
         <td key={item.id}>
