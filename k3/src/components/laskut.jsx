@@ -31,11 +31,18 @@ const MaksetutLaskut = () => {
   const [selectedId, setSelectedId] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const [modalName, setModalName] = useState("");
+  // Ordering
+  const [asc, setAsc] = useState(true); // Default to descending order
+
+  // Toggle sorting order
+  const toggleSortOrder = () => {
+    setAsc(!asc);
+  };
 
   // Fetch data on mount and when category, year or refresh changes
   useEffect(() => {
-    FetchData(setItems, cat, selectedYear);
-  }, [cat, selectedYear, needsRefresh]);
+    FetchData(setItems, cat, selectedYear, asc);
+  }, [cat, selectedYear, needsRefresh, asc]);
 
   // Pagination items
   const indexOfLastItem = currentPage * itemsPerPage;
@@ -81,7 +88,7 @@ const MaksetutLaskut = () => {
           onClick={() => setCurrentPage(number)}
         >
           {number}
-        </Pagination.Item>
+        </Pagination.Item>,
       );
     }
     return <Pagination>{itemsArray}</Pagination>;
@@ -147,6 +154,17 @@ const MaksetutLaskut = () => {
         {logged ? (
           <div>
             <div>
+              <Button
+                variant="outline-primary"
+                size="md"
+                width="10%"
+                onClick={toggleSortOrder}
+              >
+                Järjestä maksupäivän mukaan,{" "}
+                {asc ? "vanhin ensin" : "uusin ensin"}
+              </Button>
+              <br></br>
+              <br></br>
               <Table striped bordered hover>
                 <thead>
                   <tr>

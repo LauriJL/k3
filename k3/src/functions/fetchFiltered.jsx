@@ -8,7 +8,7 @@ import {
   equalTo,
 } from "firebase/database";
 
-const FetchFiltered = async (cat, setItems, year) => {
+const FetchFiltered = async (cat, setItems, year, asc) => {
   const db = getDatabase();
   const itemsRef = ref(db, `menot/${year}`);
   const filteredQuery = query(
@@ -23,11 +23,14 @@ const FetchFiltered = async (cat, setItems, year) => {
       const data = snapshot.val();
       const filteredData = Object.keys(data)
         .sort((a, b) => new Date(data[a].maksupvm) - new Date(data[b].maksupvm)) // Sort by maksupvm
-        .reverse() // Reverse to get descending order
+
         .map((key) => ({
           id: key,
           ...data[key],
         }));
+      if (asc) {
+        filteredData.reverse(); // Reverse to get descending order
+      }
       setItems(filteredData);
     } else {
       setItems([]);

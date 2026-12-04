@@ -31,10 +31,18 @@ const Tulot = () => {
   const [showModal, setShowModal] = useState(false);
   const [modalName, setModalName] = useState("");
   const cat = "tulot";
+  // Ordering
+  const [asc, setAsc] = useState(true); // Default to descending order
+
+  // Toggle sorting order
+  const toggleSortOrder = () => {
+    setAsc(!asc);
+  };
+
   // Fetch items when category or selected year changes, or when a refresh is needed
   useEffect(() => {
-    FetchData(setItems, cat, selectedYear);
-  }, [cat, selectedYear, needsRefresh]);
+    FetchData(setItems, cat, selectedYear, asc);
+  }, [cat, selectedYear, asc, needsRefresh]);
 
   // Pagination items
   const indexOfLastItem = currentPage * itemsPerPage;
@@ -79,7 +87,7 @@ const Tulot = () => {
           onClick={() => setCurrentPage(number)}
         >
           {number}
-        </Pagination.Item>
+        </Pagination.Item>,
       );
     }
     return <Pagination>{itemsArray}</Pagination>;
@@ -145,6 +153,17 @@ const Tulot = () => {
         <div>
           {logged ? (
             <div>
+              <Button
+                variant="outline-primary"
+                size="md"
+                width="10%"
+                onClick={toggleSortOrder}
+              >
+                Järjestä maksupäivän mukaan,{" "}
+                {asc ? "vanhin ensin" : "uusin ensin"}
+              </Button>
+              <br></br>
+              <br></br>
               <Table striped bordered hover>
                 <thead>
                   <tr>
